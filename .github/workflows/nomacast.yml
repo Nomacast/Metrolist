@@ -1,16 +1,13 @@
 name: Metrolist N
 
 # Builds "Metrolist N" (package com.metrolist.music.n): upstream Metrolist's latest
-# v13 release (v14 is a KMP rewrite the patches don't apply to yet) + the Nomacast patch (DownloadExporter). Runs on every push to the `n` branch,
-# and once a day to pick up new upstream releases automatically (published only when
-# something changed). The APK goes to this repo's Releases as MetrolistN.apk.
+# v13 release (v14 is a KMP rewrite the patches don't apply to yet) + the Nomacast patch (DownloadExporter). Runs on every push to the `n` branch
+# or manually (no schedule). The APK goes to this repo's Releases as MetrolistN.apk.
 
 on:
   push:
     branches: ['n']
     paths-ignore: ['**.md']
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
